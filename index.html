@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Thangachi 🪢</title>
+<style>
+  :root{
+    --marigold: #E8A426;
+    --kumkum: #A6243A;
+    --deep-maroon: #5C1626;
+    --sandalwood: #F6E4C8;
+    --gold: #D4AF37;
+    --thread-red: #C1272D;
+    --cream: #FFF8EC;
+    --ink: #3A1A12;
+    --font-display: 'Baloo 2', 'Poppins', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x:hidden;
+  }
+
+  /* Decorative marigold border pattern */
+  .marigold-strip{
+    height:14px;
+    width:100%;
+    background: repeating-linear-gradient(90deg, var(--marigold) 0 10px, var(--kumkum) 10px 20px);
+  }
+
+  section{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding: 60px 20px;
+  }
+
+  /* ---------- NAV DOTS ---------- */
+  .navdots{
+    position:fixed;
+    right:22px;
+    top:50%;
+    transform:translateY(-50%);
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    z-index:50;
+  }
+  .navdots button{
+    width:12px;height:12px;border-radius:50%;
+    background:transparent;
+    border:2px solid var(--kumkum);
+    cursor:pointer;
+    transition:.3s;
+    padding:0;
+  }
+  .navdots button.active{ background:var(--kumkum); }
+
+  /* ---------- LANDING ---------- */
+  #landing{
+    background:
+      radial-gradient(circle at 20% 20%, rgba(232,164,38,0.25), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(166,36,58,0.2), transparent 40%),
+      var(--cream);
+  }
+  .eyebrow{
+    font-family: var(--font-body);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: var(--kumkum);
+    margin-bottom: 14px;
+    font-weight:600;
+  }
+  h1.hero-title{
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 8vw, 5rem);
+    color: var(--deep-maroon);
+    text-align:center;
+    line-height:1.05;
+    margin-bottom: 10px;
+  }
+  h1.hero-title span{ color: var(--kumkum); }
+  .hero-sub{
+    font-size: clamp(1rem, 2.4vw, 1.3rem);
+    color: var(--ink);
+    opacity:.8;
+    text-align:center;
+    max-width:520px;
+    margin-bottom: 34px;
+  }
+  .distance-line{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-family: var(--font-display);
+    font-weight:600;
+    color: var(--deep-maroon);
+    font-size: clamp(.85rem, 2vw, 1.05rem);
+    margin-bottom: 40px;
+    opacity:.85;
+  }
+  .distance-line .line{
+    width:60px; height:2px;
+    background: repeating-linear-gradient(90deg, var(--kumkum) 0 6px, transparent 6px 12px);
+  }
+  .scroll-cta{
+    font-family: var(--font-display);
+    font-weight:600;
+    background: var(--kumkum);
+    color: var(--cream);
+    border:none;
+    padding: 14px 34px;
+    border-radius: 40px;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow: 0 8px 20px rgba(166,36,58,0.35);
+    transition: transform .2s;
+  }
+  .scroll-cta:hover{ transform: translateY(-3px); }
+
+  /* floating marigolds */
+  .petal{
+    position:absolute;
+    border-radius:50% 0;
+    background: var(--marigold);
+    opacity:.55;
+    animation: float 9s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-30px) rotate(180deg); }
+  }
+
+  /* ---------- REASONS ---------- */
+  #reasons{ background: var(--deep-maroon); color: var(--sandalwood); }
+  .reasons-title{
+    font-family: var(--font-display);
+    font-weight:800;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 50px;
+    text-align:center;
+    color: var(--sandalwood);
+  }
+  .reasons-title span{ color: var(--marigold); }
+  .reason-list{
+    display:flex;
+    flex-direction:column;
+    gap: 34px;
+    max-width: 640px;
+    width:100%;
+  }
+  .reason-card{
+    display:flex;
+    align-items:flex-start;
+    gap: 20px;
+    border-left: 3px solid var(--marigold);
+    padding-left: 20px;
+    opacity:0;
+    transform: translateY(20px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reason-card.visible{ opacity:1; transform:none; }
+  .reason-num{
+    font-family: var(--font-display);
+    font-weight:800;
+    font-size: 1.6rem;
+    color: var(--marigold);
+    min-width: 40px;
+  }
+  .reason-text h3{
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+    color: var(--cream);
+  }
+  .reason-text p{
+    font-weight:300;
+    line-height:1.6;
+    color: var(--sandalwood);
+    opacity:.9;
+    font-size: .98rem;
+  }
+  .presence-card{
+    border-left-color: var(--gold);
+  }
+  .presence-card .reason-text h3{ color: var(--gold); }
+
+  /* ---------- VIDEO ---------- */
+  #video-section{
+    background: var(--sandalwood);
+  }
+  .video-title{
+    font-family: var(--font-display);
+    font-weight:800;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: var(--deep-maroon);
+    margin-bottom: 8px;
+    text-align:center;
+  }
+  .video-sub{
+    text-align:center;
+    max-width: 460px;
+    margin-bottom: 34px;
+    opacity:.75;
+    font-size:.95rem;
+  }
+  .video-frame{
+    width: min(680px, 92vw);
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(92,22,38,0.15);
+    overflow:hidden;
+    border: 4px solid var(--cream);
+  }
+  .video-frame video{
+    width:100%;
+    display:block;
+    background:#000;
+  }
+
+  footer.credit{
+    position:absolute;
+    bottom:14px;
+    font-size:.75rem;
+    opacity:.5;
+    text-align:center;
+    width:100%;
+  }
+</style>
+</head>
+<body>
+
+<div class="navdots">
+  <button data-target="landing" class="active" aria-label="Landing"></button>
+  <button data-target="reasons" aria-label="Reasons"></button>
+  <button data-target="video-section" aria-label="Video"></button>
+</div>
+
+<!-- ===================== LANDING ===================== -->
+<section id="landing">
+  <div class="petal" style="width:24px;height:24px;top:12%;left:10%;"></div>
+  <div class="petal" style="width:16px;height:16px;top:22%;left:82%; animation-delay:1s;"></div>
+  <div class="petal" style="width:20px;height:20px;top:70%;left:15%; animation-delay:2s;"></div>
+  <div class="petal" style="width:14px;height:14px;top:78%;left:78%; animation-delay:3s;"></div>
+  <div class="petal" style="width:18px;height:18px;top:40%;left:6%; animation-delay:1.5s;"></div>
+
+  <div class="eyebrow">Raksha Bandhan · For My Thangachi</div>
+  <h1 class="hero-title">For <span>Preenithi</span>,<br>from far away</h1>
+  <p class="hero-sub">I couldn't tie a rakhi on your wrist this year — so I built you the next best thing.</p>
+  <div class="distance-line">
+    <span>Pudukkottai</span><span class="line"></span>🪢<span class="line"></span><span>Chennai</span>
+  </div>
+  <button class="scroll-cta" onclick="goTo('reasons')">Scroll down, Thangachi →</button>
+</section>
+
+<div class="marigold-strip"></div>
+
+<!-- ===================== REASONS ===================== -->
+<section id="reasons">
+  <h2 class="reasons-title">Why I love you, <span>Thangachi</span></h2>
+  <div class="reason-list">
+    <div class="reason-card">
+      <div class="reason-num">01</div>
+      <div class="reason-text">
+        <h3>You're the first person I turn to</h3>
+        <p>Whatever's going on — good, bad, or completely random — you're the first person I want to talk to about it.</p>
+      </div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">02</div>
+      <div class="reason-text">
+        <h3>You're always there, always helpful</h3>
+        <p>No matter what I need, you show up for me — supportive without ever making it feel like a big deal.</p>
+      </div>
+    </div>
+    <div class="reason-card presence-card">
+      <div class="reason-num">03</div>
+      <div class="reason-text">
+        <h3>Honestly? No reason needed.</h3>
+        <p>It's just you being you. Your presence alone is the reason. Some things don't need explaining — you're one of them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marigold-strip"></div>
+
+<!-- ===================== VIDEO ===================== -->
+<section id="video-section">
+  <h2 class="video-title">For you, Thangachi 🪢</h2>
+  <p class="video-sub">A little rakhi moment, sent all the way from Pudukkottai to Chennai.</p>
+
+  <div class="video-frame">
+    <video src="assets/rakhi-video.mp4" controls playsinline></video>
+  </div>
+
+  <footer class="credit">made with 💛 for Preenithi, from Pudukkottai to Chennai</footer>
+</section>
+
+<script>
+  // ---- nav ----
+  const sections = ['landing','reasons','video-section'];
+  const dots = document.querySelectorAll('.navdots button');
+  function goTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+  dots.forEach(d => d.addEventListener('click', () => goTo(d.dataset.target)));
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        dots.forEach(d=>d.classList.toggle('active', d.dataset.target===e.target.id));
+      }
+    });
+  }, {threshold:.5});
+  sections.forEach(id => observer.observe(document.getElementById(id)));
+
+  // ---- reasons reveal ----
+  const reasonObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('visible'); }
+    });
+  }, {threshold:.3});
+  document.querySelectorAll('.reason-card').forEach(c=>reasonObserver.observe(c));
+</script>
+
+</body>
+</html>
